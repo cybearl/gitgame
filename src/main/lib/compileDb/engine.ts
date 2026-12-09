@@ -1,10 +1,10 @@
 import { execFile } from "node:child_process"
 import path from "node:path"
 import { promisify } from "node:util"
+import { pathExists } from "@cybearl/cypack/backend"
 import COMPILE_DB_CONFIG from "@main/config/compileDb"
 import CONSTANTS from "@main/lib/constants"
 import { preferencesStore } from "@main/lib/stores/preferences"
-import { pathExists } from "@main/lib/utils/fs"
 import type { UProject, UProjectEngineVersion } from "@/main/types/uproject"
 
 /**

@@ -1,7 +1,7 @@
 import { readdir, readFile } from "node:fs/promises"
 import path from "node:path"
+import { pathExists } from "@cybearl/cypack/backend"
 import CONSTANTS from "@main/lib/constants"
-import { pathExists } from "@main/lib/utils/fs"
 import { shell } from "electron"
 import type { UProject, UProjectEngineVersion } from "@/main/types/uproject"
 

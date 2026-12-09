@@ -1,4 +1,5 @@
 import type { FSWatcher } from "node:fs"
+import { convertErrorToMessage } from "@cybearl/cypack"
 import COMPILE_DB_CONFIG from "@main/config/compileDb"
 import { resolveBuildScriptPath, resolveEngineRoot } from "@main/lib/compileDb/engine"
 import { runRegeneration } from "@main/lib/compileDb/run"
@@ -9,7 +10,6 @@ import CONSTANTS from "@main/lib/constants"
 import { compileDbStore } from "@main/lib/stores/compileDb"
 import { preferencesStore } from "@main/lib/stores/preferences"
 import { readUProject } from "@main/lib/uproject/service"
-import { convertErrorToMessage } from "@main/lib/utils/errors"
 import type { CompileDbContext, CompileDbFileKind, CompileDbRunKind, CompileDbRunResult } from "@/main/types/compileDb"
 
 /**

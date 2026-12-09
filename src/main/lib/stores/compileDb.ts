@@ -1,4 +1,4 @@
-import { ObservableStore } from "@main/lib/stores/observable"
+import { ObservableStore } from "@cybearl/cypack"
 import type { CompileDbState } from "@/main/types/compileDb"
 
 /**

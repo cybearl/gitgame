@@ -1,7 +1,7 @@
+import { mapWithConcurrency } from "@cybearl/cypack"
 import { runGit } from "@main/lib/gitCommands/exec"
 import { getStatus } from "@main/lib/gitCommands/service"
 import { parseLockablePaths, parseLocks } from "@main/lib/lfsCommands/parse"
-import { parallelLimit } from "@main/lib/utils/async"
 import GIT_CONFIG from "@/main/config/git"
 import type { LfsLock, LfsLockMigration, LfsLockResult } from "@/main/types/lfsCommands"
 
@@ -146,7 +146,7 @@ export async function lockPaths(
     onProgress?.(0, files.length)
 
     let done = 0
-    return parallelLimit(files, GIT_CONFIG.lockConcurrency, async file => {
+    return mapWithConcurrency(files, GIT_CONFIG.lockConcurrency, async file => {
         const result = await runLockCommand(dir, ["lfs", "lock", file], file)
         done += 1
         onProgress?.(done, files.length)
@@ -177,7 +177,7 @@ export async function unlockPaths(
     onProgress?.(0, files.length)
 
     let done = 0
-    return parallelLimit(files, GIT_CONFIG.lockConcurrency, async file => {
+    return mapWithConcurrency(files, GIT_CONFIG.lockConcurrency, async file => {
         const args = force ? ["lfs", "unlock", "--force", file] : ["lfs", "unlock", file]
         const result = await runLockCommand(dir, args, file)
         done += 1

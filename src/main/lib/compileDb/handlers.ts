@@ -1,6 +1,6 @@
+import { safeHandle } from "@cybearl/cypack/electron"
 import { compileDbService } from "@main/lib/compileDb/service"
 import CONSTANTS from "@main/lib/constants"
-import { safeHandle } from "@main/lib/ipc"
 import { compileDbStore } from "@main/lib/stores/compileDb"
 import type { CompileDbRunKind } from "@/main/types/compileDb"
 

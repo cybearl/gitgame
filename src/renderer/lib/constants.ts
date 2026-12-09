@@ -3,9 +3,9 @@
  */
 const CONSTANTS = {
     /**
-     * The unit suffixes used when formatting a byte count.
+     * The decimal places kept when formatting a byte count.
      */
-    BYTE_UNITS: ["B", "KB", "MB", "GB"],
+    BYTE_DECIMAL_PLACES: 1,
 
     /**
      * The Tailwind sizing classes for each icon scale.

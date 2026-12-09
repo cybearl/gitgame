@@ -1,6 +1,6 @@
 import path from "node:path"
+import { pathExists } from "@cybearl/cypack/backend"
 import CONSTANTS from "@main/lib/constants"
-import { pathExists } from "@main/lib/utils/fs"
 
 /**
  * How a code editor is launched on a folder, ready to be handed to `spawn`.

@@ -26,8 +26,6 @@ export async function setPreferences(patch: Partial<AppPreferences>): Promise<Ap
             ...config.preferences,
             ...patch,
         }
-
-        return undefined
     })
 
     preferencesStore.set(updated.preferences)

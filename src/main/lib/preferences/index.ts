@@ -1,10 +1,10 @@
-import WINDOWS_CONFIG from "@main/config/windows"
+import { attachWindowStateBroadcaster, bindStoreToChannel, loadRendererRoute } from "@cybearl/cypack/electron"
+import WINDOWS_CONFIG, { RENDERER_HTML } from "@main/config/windows"
 import CONSTANTS from "@main/lib/constants"
 import { loadPreferences } from "@main/lib/preferences/service"
 import { preferencesStore } from "@main/lib/stores/preferences"
-import { attachWindowStateBroadcaster, getMainWindow, loadRendererRoute } from "@main/lib/windows"
+import { getMainWindow } from "@main/lib/windows"
 import { BrowserWindow } from "electron"
-import type { AppPreferences } from "@/main/types/store"
 
 /**
  * Owns the preferences window, so the menu item can open it without ever
@@ -43,7 +43,10 @@ class PreferencesWindowController {
             this._window = null
         })
 
-        loadRendererRoute(this._window, "/preferences")
+        loadRendererRoute(this._window, {
+            filePath: RENDERER_HTML,
+            route: "/preferences",
+        }).catch(error => console.error("[preferences] could not load the preferences window:", error))
     }
 }
 
@@ -51,18 +54,6 @@ class PreferencesWindowController {
  * The single app-wide preferences window controller.
  */
 const preferencesWindowController = new PreferencesWindowController()
-
-/**
- * Pushes the preferences to every open window, so a change made in the
- * preferences window reaches the main window as it is made.
- * @param next The new preferences.
- */
-function broadcastPreferences(next: AppPreferences) {
-    BrowserWindow.getAllWindows().forEach(window => {
-        if (window.isDestroyed()) return
-        window.webContents.send(CONSTANTS.ipc.preferencesChanged, next)
-    })
-}
 
 /**
  * Opens the preferences window, or focuses the one already open.
@@ -78,5 +69,7 @@ export function openPreferencesWindow() {
  */
 export async function startPreferences() {
     await loadPreferences()
-    preferencesStore.subscribe(broadcastPreferences)
+
+    // A change made in the preferences window reaches the main window as it is made
+    bindStoreToChannel(preferencesStore, CONSTANTS.ipc.preferencesChanged)
 }

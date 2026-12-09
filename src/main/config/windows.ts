@@ -4,6 +4,12 @@ import CONSTANTS from "@main/lib/constants"
 import type { BrowserWindowConstructorOptions, WebPreferences } from "electron"
 
 /**
+ * The bundled renderer HTML file every window loads its route from, the Vite dev
+ * server standing in for it in development.
+ */
+export const RENDERER_HTML = path.join(__dirname, "..", "renderer", "index.html")
+
+/**
  * The shared web preferences applied to every renderer window.
  */
 const WEB_PREFERENCES: WebPreferences = {

@@ -1,10 +1,11 @@
+import { bindStoreToChannel } from "@cybearl/cypack/electron"
 import CONSTANTS from "@main/lib/constants"
 import { createDialogWindow, openDialog } from "@main/lib/dialogs"
 import { preferencesStore } from "@main/lib/stores/preferences"
 import { initUpdater, rescheduleUpdateChecks } from "@main/lib/updater/service"
 import { updaterStore } from "@main/lib/updater/store"
 import { getMainWindow } from "@main/lib/windows"
-import { BrowserWindow } from "electron"
+import type { BrowserWindow } from "electron"
 import type { UpdaterState, UpdaterStatus } from "@/main/types/updater"
 
 /**
@@ -124,18 +125,6 @@ class UpdateDialogController {
 const updateDialogController = new UpdateDialogController()
 
 /**
- * Pushes the updater state to every open window, so both the dialog and the main
- * window's status bar follow the same transitions.
- * @param next The new updater state.
- */
-function broadcastUpdaterState(next: UpdaterState) {
-    BrowserWindow.getAllWindows().forEach(window => {
-        if (window.isDestroyed()) return
-        window.webContents.send(CONSTANTS.ipc.updaterStateChanged, next)
-    })
-}
-
-/**
  * Opens the update dialog, or focuses the one already open.
  */
 export function openUpdateDialog() {
@@ -147,10 +136,9 @@ export function openUpdateDialog() {
  * dialog whenever a new version turns up.
  */
 export function startUpdater() {
-    updaterStore.subscribe(next => {
-        broadcastUpdaterState(next)
-        updateDialogController.onStateChange(next)
-    })
+    // Both the dialog and the main window's status bar follow the same transitions
+    bindStoreToChannel(updaterStore, CONSTANTS.ipc.updaterStateChanged)
+    updaterStore.subscribe(next => updateDialogController.onStateChange(next))
 
     preferencesStore.subscribe(() => rescheduleUpdateChecks())
 

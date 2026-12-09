@@ -1,5 +1,5 @@
+import { safeHandle } from "@cybearl/cypack/electron"
 import CONSTANTS from "@main/lib/constants"
-import { safeHandle } from "@main/lib/ipc"
 import { getLockableFiles, listLocks, lockPaths, migrateLocks, unlockPaths } from "@main/lib/lfsCommands/service"
 import { cacheStore } from "@main/lib/stores/cache"
 import type { LfsLockProgress } from "@/main/types/lfsCommands"
@@ -13,7 +13,6 @@ export function registerLfsCommandsHandlers() {
 
         cacheStore.update(cache => {
             cache.lfsLocks[dir] = locks
-            return cache
         })
 
         return locks
@@ -60,7 +59,6 @@ export function registerLfsCommandsHandlers() {
             const locks = await listLocks(dir)
             cacheStore.update(cache => {
                 cache.lfsLocks[dir] = locks
-                return cache
             })
         }
 

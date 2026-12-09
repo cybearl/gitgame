@@ -1,3 +1,5 @@
+import { convertErrorToMessage } from "@cybearl/cypack"
+
 /**
  * Surfaces an unexpected operation failure in a native error dialog, extracting
  * a plain message from an unknown thrown value so callers can pass the raw
@@ -6,6 +8,5 @@
  * @param error The thrown value, typically the argument of a `catch` clause.
  */
 export function reportError(title: string, error: unknown) {
-    const message = error instanceof Error ? error.message : String(error)
-    window.api.dialogs.error(title, message)
+    window.api.dialogs.error(title, convertErrorToMessage(error))
 }

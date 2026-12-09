@@ -1,5 +1,5 @@
+import { safeHandle } from "@cybearl/cypack/electron"
 import CONSTANTS from "@main/lib/constants"
-import { safeHandle } from "@main/lib/ipc"
 import { getViewState, setViewState } from "@main/lib/viewState/service"
 import type { AppViewState } from "@/main/types/store"
 

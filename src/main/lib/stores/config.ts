@@ -1,6 +1,7 @@
+import { JsonStore } from "@cybearl/cypack/backend"
 import DEFAULT_APP_CONFIG from "@main/config/app"
 import STORE_CONFIG from "@main/config/store"
-import { JsonStore } from "@main/lib/stores/json"
+import { getStorePath } from "@main/lib/utils/stores"
 import type { AppConfig } from "@/main/types/store"
 
 /**
@@ -39,7 +40,12 @@ function normalizeConfig(partial: Partial<AppConfig>): AppConfig {
  * The single app-wide config store, holding the user-authored preferences.
  */
 export const configStore = new JsonStore<AppConfig>({
-    fileName: STORE_CONFIG.configFileName,
+    filePath: () => getStorePath(STORE_CONFIG.configFileName),
     defaults: DEFAULT_APP_CONFIG,
     normalize: normalizeConfig,
+    onCorrupt: (backupPath, error) =>
+        console.error(
+            `[stores] "${STORE_CONFIG.configFileName}" was unreadable, moved it aside to "${backupPath}":`,
+            error,
+        ),
 })

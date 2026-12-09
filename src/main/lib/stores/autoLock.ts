@@ -1,5 +1,5 @@
+import { ObservableStore } from "@cybearl/cypack"
 import AUTO_LOCK_CONFIG from "@main/config/autoLock"
-import { ObservableStore } from "@main/lib/stores/observable"
 import type { AutoLockState } from "@/main/types/autoLock"
 
 /**

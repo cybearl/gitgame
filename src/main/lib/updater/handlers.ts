@@ -1,5 +1,5 @@
+import { safeHandle } from "@cybearl/cypack/electron"
 import CONSTANTS from "@main/lib/constants"
-import { safeHandle } from "@main/lib/ipc"
 import { openUpdateDialog } from "@main/lib/updater"
 import { checkForUpdates, downloadUpdate, installUpdate } from "@main/lib/updater/service"
 import { updaterSimulator } from "@main/lib/updater/simulator"

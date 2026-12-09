@@ -1,4 +1,9 @@
-import appApiRoutes from "@preload/routes/app"
+import {
+    type AppApi,
+    createAppApi,
+    createWindowControlsApi,
+    type WindowControlsApi,
+} from "@cybearl/cypack/electron/preload"
 import audioApiRoutes from "@preload/routes/audio"
 import autoLockApiRoutes from "@preload/routes/autoLock"
 import compileDbApiRoutes from "@preload/routes/compileDb"
@@ -13,7 +18,6 @@ import shellsApiRoutes from "@preload/routes/shells"
 import updaterApiRoutes from "@preload/routes/updater"
 import uprojectApiRoutes from "@preload/routes/uproject"
 import viewStateApiRoutes from "@preload/routes/viewState"
-import windowsApiRoutes from "@preload/routes/windows"
 import { contextBridge } from "electron"
 import type { AppSound } from "@/main/types/audio"
 import type { AutoLockReconcileResult, AutoLockState } from "@/main/types/autoLock"
@@ -29,17 +33,6 @@ import type { UpdaterSimulation, UpdaterState } from "@/main/types/updater"
 import type { UProject } from "@/main/types/uproject"
 
 /**
- * A snapshot of the current state of the application window.
- */
-export type WindowState = {
-    isFocused: boolean
-    isVisible: boolean
-    isMinimized: boolean
-    isMaximized: boolean
-    isFullScreen: boolean
-}
-
-/**
  * The type for the API surface exposed to the renderer process via `window.api`.
  */
 export type GitgameApi = {
@@ -49,10 +42,7 @@ export type GitgameApi = {
         isLinux: boolean
         isMacOS: boolean
     }
-    app: {
-        version: string
-        isFirstLoad: boolean
-    }
+    app: AppApi
     audio: {
         play: (sound: AppSound) => void
     }
@@ -151,13 +141,7 @@ export type GitgameApi = {
         get: () => Promise<AppViewState>
         set: (view: Partial<AppViewState>) => Promise<AppViewState>
     }
-    windows: {
-        getState: () => Promise<WindowState>
-        onStateChange: (callback: (state: WindowState) => void) => () => void
-        minimize: () => void
-        toggleMaximize: () => void
-        close: () => void
-    }
+    windows: WindowControlsApi
 }
 
 /**
@@ -170,7 +154,7 @@ const api: GitgameApi = {
         isLinux: process.platform === "linux",
         isMacOS: process.platform === "darwin",
     },
-    app: appApiRoutes,
+    app: createAppApi(),
     audio: audioApiRoutes,
     autoLock: autoLockApiRoutes,
     compileDb: compileDbApiRoutes,
@@ -185,7 +169,7 @@ const api: GitgameApi = {
     updater: updaterApiRoutes,
     uproject: uprojectApiRoutes,
     viewState: viewStateApiRoutes,
-    windows: windowsApiRoutes,
+    windows: createWindowControlsApi(),
 } as const
 
 // Exposes the API surface to the renderer process

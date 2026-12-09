@@ -1,6 +1,6 @@
+import { safeInvoke } from "@cybearl/cypack/electron/preload"
 import CONSTANTS from "@main/lib/constants"
 import type { GitgameApi } from "@preload/index"
-import { safeInvoke } from "@preload/lib/ipc"
 import { withLockProgress } from "@preload/lib/lockProgress"
 import type { LfsLock, LfsLockMigration, LfsLockResult } from "@/main/types/lfsCommands"
 

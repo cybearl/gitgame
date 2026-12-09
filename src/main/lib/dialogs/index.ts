@@ -1,8 +1,8 @@
+import { attachWindowStateBroadcaster, loadRendererRoute } from "@cybearl/cypack/electron"
 import CONSTANTS from "@main/lib/constants"
-import { attachWindowStateBroadcaster, loadRendererRoute } from "@main/lib/windows"
 import { BrowserWindow, ipcMain } from "electron"
 import DIALOGS_CONFIG from "@/main/config/dialogs"
-import WINDOWS_CONFIG from "@/main/config/windows"
+import WINDOWS_CONFIG, { RENDERER_HTML } from "@/main/config/windows"
 import type { ConfirmDialogOptions, DialogOptions } from "@/main/types/dialogs"
 
 /**
@@ -111,7 +111,10 @@ function createDialog(
     // A window closed without an explicit response resolves as a cancel
     window.on("closed", () => dialogRegistry.forget(window.id))
 
-    loadRendererRoute(window, "/dialog")
+    loadRendererRoute(window, {
+        filePath: RENDERER_HTML,
+        route: "/dialog",
+    }).catch(error => console.error("[dialogs] could not load the dialog window:", error))
 
     return window
 }

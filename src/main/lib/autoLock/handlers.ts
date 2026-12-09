@@ -1,8 +1,8 @@
+import { safeHandle } from "@cybearl/cypack/electron"
 import { reconcileAutoLock } from "@main/lib/autoLock/reconcile"
 import { autoLockService } from "@main/lib/autoLock/service"
 import { collectAutoLockTargets } from "@main/lib/autoLock/targets"
 import CONSTANTS from "@main/lib/constants"
-import { safeHandle } from "@main/lib/ipc"
 import { getEditorActivity } from "@main/lib/mcp/tools"
 import { autoLockStore } from "@main/lib/stores/autoLock"
 

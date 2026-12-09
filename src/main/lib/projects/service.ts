@@ -1,9 +1,9 @@
 import path from "node:path"
+import { pathExists } from "@cybearl/cypack/backend"
 import STORE_CONFIG from "@main/config/store"
 import { getRepositoryRoot, isRepository } from "@main/lib/gitCommands/service"
 import { stateStore } from "@main/lib/stores/state"
 import { readUProject } from "@main/lib/uproject/service"
-import { pathExists } from "@main/lib/utils/fs"
 import { app, type BrowserWindow, dialog } from "electron"
 import type { OpenProjectResult, Project } from "@/main/types/projects"
 import type { UProject } from "@/main/types/uproject"
@@ -26,8 +26,6 @@ async function rememberProject(root: string, uproject: UProject): Promise<Projec
     await stateStore.update(state => {
         const others = state.recentProjects.filter(project => project.path !== root)
         state.recentProjects = [entry, ...others].slice(0, STORE_CONFIG.maxRecentProjects)
-
-        return undefined
     })
 
     return entry
@@ -116,7 +114,6 @@ export async function getRecentProjects(): Promise<Project[]> {
 export async function removeRecentProject(dir: string): Promise<Project[]> {
     const updated = await stateStore.update(state => {
         state.recentProjects = state.recentProjects.filter(project => project.path !== dir)
-        return undefined
     })
 
     return updated.recentProjects
@@ -129,7 +126,6 @@ export async function removeRecentProject(dir: string): Promise<Project[]> {
 export async function clearRecentProjects(): Promise<Project[]> {
     const updated = await stateStore.update(state => {
         state.recentProjects = []
-        return undefined
     })
 
     return updated.recentProjects

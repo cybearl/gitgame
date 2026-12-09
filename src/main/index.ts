@@ -1,6 +1,14 @@
-import path from "node:path"
-import WINDOWS_CONFIG from "@main/config/windows"
-import { registerAppHandlers } from "@main/lib/app/handlers"
+import {
+    attachWindowPlacementPersistence,
+    attachWindowStateBroadcaster,
+    loadRendererRoute,
+    openExternalLinksInBrowser,
+    registerAppHandlers,
+    registerWindowControlsHandlers,
+    restoreWindowPlacement,
+    type WindowPlacementStore,
+} from "@cybearl/cypack/electron"
+import WINDOWS_CONFIG, { RENDERER_HTML } from "@main/config/windows"
 import { startAutoLock } from "@main/lib/autoLock"
 import { registerAutoLockHandlers } from "@main/lib/autoLock/handlers"
 import { startCompileDb } from "@main/lib/compileDb"
@@ -15,13 +23,24 @@ import { startPreferences } from "@main/lib/preferences"
 import { registerPreferencesHandlers } from "@main/lib/preferences/handlers"
 import { registerProjectsHandlers } from "@main/lib/projects/handlers"
 import { registerShellsHandlers } from "@main/lib/shells/handlers"
+import { stateStore } from "@main/lib/stores/state"
 import { startUpdater } from "@main/lib/updater"
 import { registerUpdaterHandlers } from "@main/lib/updater/handlers"
 import { registerUProjectHandlers } from "@main/lib/uproject/handlers"
 import { registerViewStateHandlers } from "@main/lib/viewState/handlers"
-import { attachWindowStateBroadcaster, registerWindowsControlHandlers, setMainWindow } from "@main/lib/windows"
-import { attachWindowPlacementPersistence, restoreWindowPlacement } from "@main/lib/windows/placement"
-import { app, BrowserWindow, shell } from "electron"
+import { setMainWindow } from "@main/lib/windows"
+import { app, BrowserWindow } from "electron"
+
+/**
+ * Where the main window's size, position and state are remembered between sessions.
+ */
+const placementStore: WindowPlacementStore = {
+    load: async () => (await stateStore.get()).windowPlacement,
+    save: placement =>
+        stateStore.update(state => {
+            state.windowPlacement = placement
+        }),
+}
 
 /**
  * Creates the application's main `BrowserWindow` and loads either the Vite dev server URL
@@ -33,8 +52,8 @@ async function createMainWindow(): Promise<BrowserWindow> {
 
     // Put the window back where the last session left it, nothing can show it before
     // the renderer is loaded below, so the move is never on screen
-    await restoreWindowPlacement(window)
-    attachWindowPlacementPersistence(window)
+    await restoreWindowPlacement(window, placementStore)
+    attachWindowPlacementPersistence(window, placementStore)
 
     // Show the window when it's ready
     window.on("ready-to-show", () => window.show())
@@ -46,17 +65,12 @@ async function createMainWindow(): Promise<BrowserWindow> {
     setMainWindow(window)
 
     // Open external links in the user's default browser
-    window.webContents.setWindowOpenHandler(({ url }) => {
-        shell.openExternal(url)
-        return { action: "deny" }
-    })
+    openExternalLinksInBrowser(window)
 
     // Load the appropriate URL or file into the window
-    if (process.env.ELECTRON_RENDERER_URL) {
-        window.loadURL(process.env.ELECTRON_RENDERER_URL)
-    } else {
-        window.loadFile(path.join(__dirname, "..", "renderer", "index.html"))
-    }
+    loadRendererRoute(window, { filePath: RENDERER_HTML }).catch(error =>
+        console.error("[windows] could not load the main window:", error),
+    )
 
     return window
 }
@@ -65,7 +79,7 @@ async function createMainWindow(): Promise<BrowserWindow> {
 app.whenReady().then(async () => {
     // Handlers, the app shell itself
     registerAppHandlers()
-    registerWindowsControlHandlers()
+    registerWindowControlsHandlers()
     registerDialogsHandlers()
 
     // Handlers reaching the repository

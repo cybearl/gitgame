@@ -1,6 +1,6 @@
+import { safeHandle } from "@cybearl/cypack/electron"
 import CONSTANTS from "@main/lib/constants"
 import { getFileTree } from "@main/lib/fileTree/service"
-import { safeHandle } from "@main/lib/ipc"
 
 /**
  * Registers the IPC handler for the repository file tree.
