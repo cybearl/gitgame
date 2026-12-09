@@ -1,6 +1,7 @@
+import { JsonStore } from "@cybearl/cypack/backend"
 import DEFAULT_APP_STATE from "@main/config/state"
 import STORE_CONFIG from "@main/config/store"
-import { JsonStore } from "@main/lib/stores/json"
+import { getStorePath } from "@main/lib/utils/stores"
 import type { AppState } from "@/main/types/store"
 
 /**
@@ -34,7 +35,12 @@ function normalizeState(partial: Partial<AppState>): AppState {
  * projects and the view state.
  */
 export const stateStore = new JsonStore<AppState>({
-    fileName: STORE_CONFIG.stateFileName,
+    filePath: () => getStorePath(STORE_CONFIG.stateFileName),
     defaults: DEFAULT_APP_STATE,
     normalize: normalizeState,
+    onCorrupt: (backupPath, error) =>
+        console.error(
+            `[stores] "${STORE_CONFIG.stateFileName}" was unreadable, moved it aside to "${backupPath}":`,
+            error,
+        ),
 })

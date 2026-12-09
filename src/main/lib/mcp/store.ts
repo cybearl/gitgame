@@ -1,5 +1,5 @@
+import { ObservableStore } from "@cybearl/cypack"
 import MCP_CONFIG from "@main/config/mcp"
-import { ObservableStore } from "@main/lib/stores/observable"
 import type { McpState } from "@/main/types/mcp"
 
 /**

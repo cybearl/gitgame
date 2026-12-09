@@ -6,15 +6,6 @@ const CONSTANTS = {
     macOSTrafficLightsHeight: 14,
     macOSTitleBarLeftPadding: 80,
     ipc: {
-        // App
-        appGetVersion: "app:get-version",
-        appConsumeFirstLoad: "app:consume-first-load",
-        // Windows
-        windowsGetState: "windows:get-state",
-        windowsStateChanged: "windows:state-changed",
-        windowsMinimize: "windows:minimize",
-        windowsMaximizeToggle: "windows:maximize-toggle",
-        windowsClose: "windows:close",
         // Git commands
         gitCommandsIsRepository: "git-commands:is-repository",
         gitCommandsGetRepositoryRoot: "git-commands:get-repository-root",
@@ -89,19 +80,6 @@ const CONSTANTS = {
         compileDbRegenerate: "compile-db:regenerate",
         compileDbStart: "compile-db:start",
         compileDbStop: "compile-db:stop",
-    },
-    windows: {
-        /**
-         * The delay a move or a resize is left to settle before the window's placement
-         * is written to the store.
-         */
-        placementSaveDebounceMs: 300,
-
-        /**
-         * How much of a remembered window has to land on a screen for its position to be
-         * worth restoring.
-         */
-        minimumVisiblePx: 64,
     },
     updater: {
         devCheckMessage:

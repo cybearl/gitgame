@@ -1,6 +1,6 @@
 import { type FSWatcher, watch } from "node:fs"
+import { pathExists } from "@cybearl/cypack/backend"
 import { resolveWatchRoots } from "@main/lib/compileDb/paths"
-import { pathExists } from "@main/lib/utils/fs"
 
 /**
  * Attaches a recursive watcher to each source tree that exists, scoped to those
@@ -15,12 +15,11 @@ export async function watchSourceTrees(root: string, onChange: () => void): Prom
     const watchers: FSWatcher[] = []
 
     for (const watchRoot of resolveWatchRoots(root)) {
-        if (!(await pathExists(watchRoot))) continue
-
-        // A tree can go away between that check and this call, and a watcher can die
-        // later for the same reason, neither worth taking the main process down over
-        // since the next project bind sets things up again
+        // A tree can be out of reach or go away before the watch call, and a watcher can die
+        // later, none of it worth taking the main process down over, the next bind retries
         try {
+            if (!(await pathExists(watchRoot))) continue
+
             const watcher = watch(watchRoot, { recursive: true, persistent: false }, () => onChange())
 
             watcher.on("error", () => watcher.close())

@@ -1,8 +1,8 @@
+import { convertErrorToMessage } from "@cybearl/cypack"
 import MCP_CONFIG from "@main/config/mcp"
 import { McpError, mcpClient } from "@main/lib/mcp/client"
 import { mcpStore } from "@main/lib/mcp/store"
 import { preferencesStore } from "@main/lib/stores/preferences"
-import { convertErrorToMessage } from "@main/lib/utils/errors"
 import type { McpState } from "@/main/types/mcp"
 import type { AppPreferences } from "@/main/types/store"
 

@@ -50,9 +50,10 @@ export class UpdaterSimulator {
         this._stopTimer()
         this._scenario = scenario
 
-        // A fresh simulated version is never treated as already dismissed
+        // A fresh simulated version is never treated as already dismissed, and forced since
+        // simulating the same result twice lands on the very same state
         updaterStore.clearDismissedVersion()
-        updaterStore.set(buildSimulatedState(scenario, new Date().toISOString()))
+        updaterStore.forceSet(buildSimulatedState(scenario, new Date().toISOString()))
     }
 
     /**

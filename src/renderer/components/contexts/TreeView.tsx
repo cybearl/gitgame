@@ -1,7 +1,8 @@
+import { parseQueryStringArray } from "@cybearl/cypack"
+import { useDebouncedValue } from "@cybearl/cypack/react"
 import { useFileTreeContext } from "@renderer/components/contexts/FileTree"
 import { useProjectContext } from "@renderer/components/contexts/Project"
 import WORKSPACE_CONFIG from "@renderer/config/workspace"
-import useDebouncedValue from "@renderer/hooks/useDebouncedValue"
 import {
     collectLockablePaths,
     collectLockedPaths,
@@ -10,12 +11,7 @@ import {
     type LockOwnerCount,
     type NodeLockState,
 } from "@renderer/lib/utils/lockStates"
-import {
-    collectMatchingFiles,
-    parsePatternList,
-    persistSearchViewState,
-    type SearchFilters,
-} from "@renderer/lib/utils/search"
+import { collectMatchingFiles, persistSearchViewState, type SearchFilters } from "@renderer/lib/utils/search"
 import {
     collectAncestorPaths,
     findNodeByPath,
@@ -174,8 +170,8 @@ export default function TreeViewProvider({ children }: TreeViewProviderProps) {
         () => ({
             query: debouncedQuery,
             isRegex,
-            include: parsePatternList(debouncedInclude),
-            exclude: parsePatternList(debouncedExclude),
+            include: parseQueryStringArray(debouncedInclude),
+            exclude: parseQueryStringArray(debouncedExclude),
         }),
         [debouncedQuery, isRegex, debouncedInclude, debouncedExclude],
     )

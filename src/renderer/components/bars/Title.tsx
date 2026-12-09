@@ -1,8 +1,8 @@
 import { cn } from "@cybearl/cypack/frontend"
+import { useWindowState } from "@cybearl/cypack/react"
 import CONSTANTS from "@main/lib/constants"
 import Icon from "@renderer/components/ui/Icon"
 import WindowGlyph from "@renderer/components/ui/WindowGlyph"
-import useWindowStates from "@renderer/hooks/useWindowStates"
 import type { CSSProperties } from "react"
 import { Button } from "react95"
 
@@ -14,7 +14,7 @@ type TitleBarProps = {
 }
 
 export default function TitleBar({ title, icon, mode = "full", onClose }: TitleBarProps) {
-    const states = useWindowStates()
+    const states = useWindowState(window.api.windows)
 
     return (
         <div

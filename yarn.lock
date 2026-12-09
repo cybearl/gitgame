@@ -7,10 +7,10 @@
   resolved "https://registry.yarnpkg.com/7zip-bin/-/7zip-bin-5.2.0.tgz#7a03314684dd6572b7dfa89e68ce31d60286854d"
   integrity sha512-ukTPVhqG4jNzMro2qA9HSCSSVJN3aN7tlb+hfqYCt3ER0yWroeA2VR38MNrOHLQ/cVj+DaIMad0kFCtWWowh/A==
 
-"@alien_intelligence/eslint-plugin-nitpicker@^0.10.1":
-  version "0.10.1"
-  resolved "https://registry.yarnpkg.com/@alien_intelligence/eslint-plugin-nitpicker/-/eslint-plugin-nitpicker-0.10.1.tgz#e60d9bada450eec1b7e658ceec081bb81b5c3ba8"
-  integrity sha512-8S+8p7xdVVM22ZL49HSn8YQXq94ytsEyoEY/eQ8tDJkbBfb+xPHnlBBi1VHQUKonDnuFASWScpjVUtSzPbfFTA==
+"@alien_intelligence/eslint-plugin-nitpicker@^0.12.0":
+  version "0.12.0"
+  resolved "https://registry.yarnpkg.com/@alien_intelligence/eslint-plugin-nitpicker/-/eslint-plugin-nitpicker-0.12.0.tgz#9a470aaa0b5077b703e4b1f8b8da4091e9edca63"
+  integrity sha512-2dKl9AspiPPRmtCAR1nQ7r0p4kfmPFXwYj/NrmaN1GvduKQJREVWR+EltK/7YWQYrg7brYiS2IKTUh7vR6Se3A==
   dependencies:
     "@typescript-eslint/utils" "^8.18.0"
 
@@ -233,10 +233,10 @@
   resolved "https://registry.yarnpkg.com/@biomejs/cli-win32-x64/-/cli-win32-x64-2.5.3.tgz#fdcaef0909b166f32d28c0a52f4f84e4e4dab63f"
   integrity sha512-ExSaJWi4/u6+GXCszlSKpWSjKNbDseAYqqkCznsCsZ/4uidZ/BEqsCc5/3ctlq6dfIubdIIRSVLC/PG9xPl70Q==
 
-"@cybearl/cypack@^1.11.10":
-  version "1.11.10"
-  resolved "https://registry.yarnpkg.com/@cybearl/cypack/-/cypack-1.11.10.tgz#21578fe5e65e38c4438de51e9ba2ee372d3d41ad"
-  integrity sha512-1xnZvzgcfy2mbHD9pTTQHRFINc+QzsZBfJFoXsp2KTFjE4IxJz6Jfe/N/HS2l+v3QlwCL05dZkNIV3miuRbPUQ==
+"@cybearl/cypack@^3.0.0":
+  version "3.0.0"
+  resolved "https://registry.yarnpkg.com/@cybearl/cypack/-/cypack-3.0.0.tgz#0912d2dc94be7592f516e8826663e7bd88f601a4"
+  integrity sha512-LdDYX6FpuGMq0ibDwLcf57HSVOz71manTmwuExhgxDzMF5fKZ27K7U1ZOW7cMzNWWkhysRgTS1eo7glaEsvm2Q==
   dependencies:
     clsx "^2.1.1"
     colorette "^2.0.20"
@@ -245,10 +245,7 @@
     pino "^10.3.1"
     pino-pretty "^13.1.3"
     slugify "^1.6.9"
-    tailwind-merge "^3.3.1"
-  optionalDependencies:
-    "@rollup/rollup-linux-x64-gnu" "^4.60.2"
-    "@rollup/rollup-win32-x64-msvc" "^4.60.2"
+    tailwind-merge "^3.7.0"
 
 "@develar/schema-utils@~2.6.5":
   version "2.6.5"
@@ -909,7 +906,7 @@
   resolved "https://registry.yarnpkg.com/@rollup/rollup-linux-s390x-gnu/-/rollup-linux-s390x-gnu-4.62.2.tgz#06e6db2ec1bc48b5374c7923ef83c2eb024b2452"
   integrity sha512-E9/ll019jhPIJgpzfZoIkBGhcz+kKNgVWYRY0zr9srBdPPFVpvOKW8VaJKUbeK+eZXyQF9ltME+Kk6affeaPgg==
 
-"@rollup/rollup-linux-x64-gnu@4.62.2", "@rollup/rollup-linux-x64-gnu@^4.60.2":
+"@rollup/rollup-linux-x64-gnu@4.62.2":
   version "4.62.2"
   resolved "https://registry.yarnpkg.com/@rollup/rollup-linux-x64-gnu/-/rollup-linux-x64-gnu-4.62.2.tgz#5dc818988285e09e88790c6462def72413df2da3"
   integrity sha512-5BqxR/pshjey51iliyzTD5Xi3EN0aLmQ2lZ3lvefVV9c82BvrLo2/6OT55iifpWBufs6kdwWbuOKS841DrmK9A==
@@ -944,7 +941,7 @@
   resolved "https://registry.yarnpkg.com/@rollup/rollup-win32-x64-gnu/-/rollup-win32-x64-gnu-4.62.2.tgz#84109e85fea5f8f1353499f96578fdc2a0e8b138"
   integrity sha512-T6xr6ucWSFto+VGajA8YH26LdpHRuP4YLHEKAtCWvJDOlnmWcDZVCI2Jmjr+IFHDlt2zRaTAKE4tfjTaWLgJBg==
 
-"@rollup/rollup-win32-x64-msvc@4.62.2", "@rollup/rollup-win32-x64-msvc@^4.60.2":
+"@rollup/rollup-win32-x64-msvc@4.62.2":
   version "4.62.2"
   resolved "https://registry.yarnpkg.com/@rollup/rollup-win32-x64-msvc/-/rollup-win32-x64-msvc-4.62.2.tgz#3671ce3f9b928d5c01f879792d5c0b60ae14d4ad"
   integrity sha512-BfzEnDJOt9T8M989/lA37EcJgat01wLRnoi5dQf3QzOH7jzpqTAzdDbVfRljVr5r+jzKqpbHeyOfAaXxAd0PAA==
@@ -4034,10 +4031,10 @@ supports-color@^7.1.0:
   dependencies:
     has-flag "^4.0.0"
 
-tailwind-merge@^3.3.1:
-  version "3.6.0"
-  resolved "https://registry.yarnpkg.com/tailwind-merge/-/tailwind-merge-3.6.0.tgz#88d83242d1dd7bc847223f73dcf210dd1f2ee11c"
-  integrity sha512-uxL7qAVQriqRQPAyK3pj66VqskWqoZ37PW94jwOTwNfq/z9oyu1V+eqrZqtR2+fCiXdYOZe/Modt8GtvqNzu+w==
+tailwind-merge@^3.7.0:
+  version "3.7.3"
+  resolved "https://registry.yarnpkg.com/tailwind-merge/-/tailwind-merge-3.7.3.tgz#52e23dfb8f608743fb8516791d5ed4c6843d0433"
+  integrity sha512-mso1nJGehpi+6B8vjy21KqSBRiH07O2gTohSaf7TjbNTYRtT8CHqKJ+6IykDEhfE8e1UpKX7Cx5WjL3QI7jbrQ==
 
 tailwindcss@4.3.2, tailwindcss@^4.3.1:
   version "4.3.2"

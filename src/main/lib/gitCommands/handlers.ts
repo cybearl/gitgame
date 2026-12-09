@@ -1,3 +1,4 @@
+import { safeHandle } from "@cybearl/cypack/electron"
 import CONSTANTS from "@main/lib/constants"
 import {
     getLog,
@@ -7,7 +8,6 @@ import {
     isRepository,
     listBranches,
 } from "@main/lib/gitCommands/service"
-import { safeHandle } from "@main/lib/ipc"
 
 /**
  * Registers the IPC handlers for the read-only Git service.

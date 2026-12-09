@@ -1,10 +1,10 @@
+import { convertErrorToMessage } from "@cybearl/cypack"
 import UPDATER_CONFIG from "@main/config/updater"
 import CONSTANTS from "@main/lib/constants"
 import { preferencesStore } from "@main/lib/stores/preferences"
 import { normalizeReleaseNotes, parseDownloadProgress } from "@main/lib/updater/parse"
 import { updaterSimulator } from "@main/lib/updater/simulator"
 import { CLEARED_RELEASE_FIELDS, updaterStore } from "@main/lib/updater/store"
-import { convertErrorToMessage } from "@main/lib/utils/errors"
 import { app } from "electron"
 import { autoUpdater, type ProgressInfo, type UpdateInfo } from "electron-updater"
 
@@ -86,7 +86,8 @@ export async function checkForUpdates(isManualCheck = false) {
     }
 
     if (!app.isPackaged) {
-        updaterStore.set({
+        // Forced, a repeated check lands on the very same state and still has to be surfaced
+        updaterStore.forceSet({
             status: "error",
             ...CLEARED_RELEASE_FIELDS,
             error: CONSTANTS.updater.devCheckMessage,

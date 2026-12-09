@@ -13,20 +13,6 @@ export type SearchFilters = {
 }
 
 /**
- * Parses a comma-separated pattern list into an array of trimmed, non-empty
- * patterns, so the raw text from the include/exclude inputs can be handed
- * straight to picomatch.
- * @param input The raw text from an include/exclude input.
- * @returns The parsed pattern list.
- */
-export function parsePatternList(input: string): string[] {
-    return input
-        .split(",")
-        .map(pattern => pattern.trim())
-        .filter(pattern => pattern.length > 0)
-}
-
-/**
  * Compiles a query string into a name-testing predicate, honoring the current
  * mode, invalid regex patterns yield a never-matching predicate so a typo in the
  * input does not throw at render time.

@@ -20,8 +20,6 @@ export async function setViewState(view: Partial<AppViewState>): Promise<AppView
             ...state.view,
             ...view,
         }
-
-        return undefined
     })
 
     return updated.view

@@ -1,5 +1,5 @@
+import { ObservableStore } from "@cybearl/cypack"
 import UPDATER_CONFIG from "@main/config/updater"
-import { ObservableStore } from "@main/lib/stores/observable"
 import type { UpdaterState } from "@/main/types/updater"
 
 /**
@@ -85,6 +85,20 @@ export class UpdaterStore extends ObservableStore<UpdaterState> {
      */
     clearDismissedVersion() {
         this._dismissedVersion = null
+    }
+
+    /**
+     * Applies a transition the subscribers must hear about even when it changes
+     * nothing, such as the same result landing on a repeated check, so the
+     * dialog surfaces it every time it is asked for.
+     * @param patch The fields to change.
+     */
+    forceSet(patch: Partial<UpdaterState>) {
+        const previous = this.get()
+        this.set(patch)
+
+        // "set" stays silent when nothing changed, the state is only replaced when something did
+        if (this.get() === previous) this.emit()
     }
 }
 

@@ -1,7 +1,7 @@
+import { convertErrorToMessage } from "@cybearl/cypack"
 import { reconcileAutoLock } from "@main/lib/autoLock/reconcile"
 import { autoLockStore } from "@main/lib/stores/autoLock"
 import { preferencesStore } from "@main/lib/stores/preferences"
-import { convertErrorToMessage } from "@main/lib/utils/errors"
 import type { AutoLockReconcileResult } from "@/main/types/autoLock"
 
 /**

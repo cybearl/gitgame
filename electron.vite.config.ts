@@ -33,7 +33,11 @@ export default defineConfig({
     },
     preload: {
         resolve: { alias: aliases },
-        build: { outDir: path.join(outRoot, "preload") },
+        build: {
+            outDir: path.join(outRoot, "preload"),
+            // Bundled in, a sandboxed preload can't load packages and CyPack only ships ES modules
+            externalizeDeps: { exclude: ["@cybearl/cypack"] },
+        },
     },
     renderer: {
         root: path.resolve(__dirname, "src", "renderer"),

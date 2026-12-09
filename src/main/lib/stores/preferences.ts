@@ -1,5 +1,5 @@
+import { ObservableStore } from "@cybearl/cypack"
 import DEFAULT_APP_CONFIG from "@main/config/app"
-import { ObservableStore } from "@main/lib/stores/observable"
 import type { AppPreferences } from "@/main/types/store"
 
 /**

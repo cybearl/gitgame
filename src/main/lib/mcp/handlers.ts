@@ -1,5 +1,5 @@
+import { safeHandle } from "@cybearl/cypack/electron"
 import CONSTANTS from "@main/lib/constants"
-import { safeHandle } from "@main/lib/ipc"
 import { mcpClient } from "@main/lib/mcp/client"
 import { mcpService } from "@main/lib/mcp/service"
 import { mcpStore } from "@main/lib/mcp/store"

@@ -1,5 +1,5 @@
+import { safeHandle } from "@cybearl/cypack/electron"
 import CONSTANTS from "@main/lib/constants"
-import { safeHandle } from "@main/lib/ipc"
 import { openUProject } from "@main/lib/uproject/service"
 
 /**

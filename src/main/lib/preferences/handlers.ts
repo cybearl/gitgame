@@ -1,5 +1,5 @@
+import { safeHandle } from "@cybearl/cypack/electron"
 import CONSTANTS from "@main/lib/constants"
-import { safeHandle } from "@main/lib/ipc"
 import { openPreferencesWindow } from "@main/lib/preferences"
 import { setPreferences } from "@main/lib/preferences/service"
 import { configStore } from "@main/lib/stores/config"

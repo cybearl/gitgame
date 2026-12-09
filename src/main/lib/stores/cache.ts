@@ -1,6 +1,7 @@
+import { JsonStore } from "@cybearl/cypack/backend"
 import DEFAULT_APP_CACHE from "@main/config/cache"
 import STORE_CONFIG from "@main/config/store"
-import { JsonStore } from "@main/lib/stores/json"
+import { getStorePath } from "@main/lib/utils/stores"
 import type { AppCache } from "@/main/types/store"
 
 /**
@@ -22,7 +23,12 @@ function normalizeCache(partial: Partial<AppCache>): AppCache {
  * The single app-wide cache store, holding the re-generable LFS lock snapshots.
  */
 export const cacheStore = new JsonStore<AppCache>({
-    fileName: STORE_CONFIG.cacheFileName,
+    filePath: () => getStorePath(STORE_CONFIG.cacheFileName),
     defaults: DEFAULT_APP_CACHE,
     normalize: normalizeCache,
+    onCorrupt: (backupPath, error) =>
+        console.error(
+            `[stores] "${STORE_CONFIG.cacheFileName}" was unreadable, moved it aside to "${backupPath}":`,
+            error,
+        ),
 })

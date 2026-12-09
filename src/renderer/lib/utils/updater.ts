@@ -1,22 +1,6 @@
+import { formatBytes } from "@cybearl/cypack"
 import type { UpdaterDownloadProgress, UpdaterState } from "@/main/types/updater"
 import CONSTANTS from "@/renderer/lib/constants"
-
-/**
- * Formats a byte count into a human-readable size.
- * @param bytes The number of bytes.
- * @returns The formatted size, e.g. `42.3 MB`.
- */
-function formatBytes(bytes: number): string {
-    let value = Math.max(0, bytes)
-    let unitIndex = 0
-
-    while (value >= 1024 && unitIndex < CONSTANTS.BYTE_UNITS.length - 1) {
-        value /= 1024
-        unitIndex += 1
-    }
-
-    return `${value.toFixed(unitIndex === 0 ? 0 : 1)} ${CONSTANTS.BYTE_UNITS[unitIndex]}`
-}
 
 /**
  * Converts the release body served by GitHub into plain text notes, since the feed
@@ -112,8 +96,9 @@ export function buildUpdaterStatusLabel(state: UpdaterState): string | null {
 export function buildDownloadLabel(progress: UpdaterDownloadProgress): string {
     if (progress.total <= 0) return "Starting the download..."
 
-    const transferred = `${formatBytes(progress.transferred)} of ${formatBytes(progress.total)}`
-    if (progress.bytesPerSecond <= 0) return transferred
+    const transferred = formatBytes(progress.transferred, CONSTANTS.BYTE_DECIMAL_PLACES)
+    const total = formatBytes(progress.total, CONSTANTS.BYTE_DECIMAL_PLACES)
+    if (progress.bytesPerSecond <= 0) return `${transferred} of ${total}`
 
-    return `${transferred} (${formatBytes(progress.bytesPerSecond)}/s)`
+    return `${transferred} of ${total} (${formatBytes(progress.bytesPerSecond, CONSTANTS.BYTE_DECIMAL_PLACES)}/s)`
 }
